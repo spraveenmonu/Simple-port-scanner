@@ -62,11 +62,13 @@
       flex: 1;
       display: grid;
       grid-template-columns: 350px 1fr 400px;
+      grid-template-rows: 1fr;
       gap: 20px;
       padding: 20px;
       max-width: 1800px;
       margin: 0 auto;
       width: 100%;
+      min-height: 0;
     }
 
     header {
@@ -130,6 +132,8 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      min-height: 0;
+      /* Critical for CSS Grid scroll behavior */
     }
 
     .panel-header {
@@ -153,6 +157,9 @@
       gap: 25px;
       display: flex;
       flex-direction: column;
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
     }
 
     .control-group {
@@ -276,6 +283,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-height: 0;
     }
 
     .hud-stats {
@@ -359,6 +367,7 @@
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-height: 0;
     }
 
     .terminal {
@@ -371,6 +380,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-height: 0;
     }
 
     .log-entry {
@@ -406,7 +416,8 @@
     }
 
     .results-table-wrap {
-      height: 300px;
+      flex: 1;
+      min-height: 0;
       background: rgba(0, 0, 0, 0.2);
       border-top: 1px solid var(--glass-border);
       overflow-y: auto;
@@ -535,7 +546,7 @@
           <line x1="12" y1="22" x2="12" y2="18" />
         </svg>
       </div>
-      <div class="logo-text">PortScout Prime</div>
+      <div class="logo-text">PortScout</div>
     </div>
     <div class="system-status">
       <div class="status-item">ENGINE <span>STABLE</span></div>
@@ -615,7 +626,6 @@
       </div>
 
       <div class="canvas-container">
-        <canvas id="aetherCanvas"></canvas>
         <div class="canvas-overlay">
           <div class="scan-pct" id="displayPct">00%</div>
           <div class="scan-status-text" id="statusText">Awaiting Uplink</div>
@@ -682,55 +692,7 @@
     let activeProtocol = 'TCP';
     let logEntries = 1;
 
-    // Canvas Visualizer Logic
-    const canvas = document.getElementById('aetherCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
 
-    function resizeCanvas() {
-      canvas.width = canvas.parentElement.clientWidth;
-      canvas.height = canvas.parentElement.clientHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Particle {
-      constructor() {
-        this.reset();
-      }
-      reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.size = Math.random() * 2;
-        this.alpha = Math.random();
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-      }
-      draw() {
-        ctx.fillStyle = `rgba(14, 165, 233, ${this.alpha})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < 100; i++) particles.push(new Particle());
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animate);
-    }
-    animate();
 
     // UI Logic
     function loadPreset(type) {
